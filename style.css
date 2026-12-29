@@ -1,0 +1,474 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f3f4f6;
+  padding: 1rem;
+  line-height: 1.5;
+}
+
+input,
+select,
+textarea,
+button {
+    font-family: inherit;
+}
+
+/* Dashboard Statistics */
+
+.statistic {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.box-item {
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.box-item h2 {
+  font-size: 16px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.box-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.box-item-icon {
+  width: 18px;
+  height: 18px;
+  color: #6b7280;
+}
+
+.box-item-value {
+  font-weight: bold;
+  font-size: 24px;
+}
+
+/* Apointment Section */
+
+.appointment-items {
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 24px;
+}
+
+.appointment-items ul {
+  list-style: none;
+}
+
+.appointment-items h2 {
+  font-size: 22px;
+}
+
+.list-item {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0;
+  border-bottom: 1px solid #e5e7eb;
+  gap: 5px;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+.patient-info .patient-name {
+  margin-bottom: 4px;
+}
+
+.appointment-details {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.patient-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.patient-time {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.patient-status {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  min-width: 100px;
+  text-align: center;
+}
+
+.completed {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.scheduled {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.cancelled {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.income-status {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  min-width: 48px;
+  text-align: right;
+}
+
+.delete-btn {
+  background-color: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.patient-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.patient-avatar {
+  background-color: #e2e8f0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.appointment-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.add-appointment-btn {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-appointment-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.appointment-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+#patient-search,
+#status-filter {
+  background-color: white;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 14px;
+  color: #374151;
+  width: 100%;
+}
+
+.search-wrapper {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  transform: translateY(-50%);
+  color: #6b7280;
+  pointer-events: none;
+}
+
+#patient-search {
+  padding-left: 36px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-icon {
+  width: 48px;
+  height: 48px;
+  background-color: #2563eb;
+  color: white;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-text h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.2;
+}
+
+.header-text p {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+#box-item-stats-income {
+  color: #15803d;
+}
+
+/* modal css */
+
+.appointment-modal {
+    width: 90%;
+    max-width: 450px;
+    padding: 24px;
+    border: none;
+    border-radius: 12px;
+    background-color: white;
+    margin: auto;
+}
+
+.appointment-modal h2 {
+    font-size: 22px;
+    margin-bottom: 22px;
+}
+
+#appointment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.form-group input {
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+
+    width: 100%;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.form-actions button {
+    flex: 1;
+}
+
+.cancel-btn {
+    background-color: white;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.appointment-modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+@media (min-width: 768px) {
+  .statistic {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .list-item {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .appointment-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .appointment-filters {
+    flex-direction: row;
+  }
+  .search-wrapper {
+    flex: 2;
+  }
+
+  #status-filter {
+    flex: 1;
+    width: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .statistic {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+
+/* modal delete button */
+
+.delete-message {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+.confirm-delete-btn {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.confirm-delete-btn:hover {
+  background-color: #b91c1c;
+}
+
+
+/* modal update appointment */
+
+/* Update appointment modal */
+
+#update-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.complete-appointment-btn {
+  background-color: #15803d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.complete-appointment-btn:hover {
+  background-color: #166534;
+}
+
+.cancel-appointment-btn {
+  background-color: white;
+  color: #dc2626;
+  border: 1px solid #dc2626;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancel-appointment-btn:hover {
+  background-color: #fee2e2;
+}
+
+.update-status-btn {
+  border: none;
+  cursor: pointer;
+}
+
+.update-status-btn:hover {
+  background-color: #bfdbfe;
+}
+
+.update-status-btn {
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.update-status-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.update-status-btn:hover {
+  background-color: #bfdbfe;
+}
+
+
+/* Delete patient highlights */
+
+#delete-patient-name {
+  color: #dc2626;
+  font-weight: 700;
+  font-size: 14px;
+}

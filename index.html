@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>ClinicFlow</title>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-icon">
+        <i data-lucide="calendar-days" aria-hidden="true"></i>
+      </div>
+      <div class="header-text">
+        <h1>Clinic Flow</h1>
+        <p>Appointment Manager</p>
+      </div>
+    </header>
+    <main>
+      <section class="statistic">
+        <div class="box-item">
+          <div class="box-item-header">
+            <h2>Total Appointments</h2>
+            <i
+              class="box-item-icon"
+              data-lucide="calendar-days"
+              aria-hidden="true"
+            ></i>
+          </div>
+          <p class="box-item-value" id="box-item-stats-total">0</p>
+        </div>
+
+        <div class="box-item">
+          <div class="box-item-header">
+            <h2>Scheduled</h2>
+            <i class="box-item-icon" data-lucide="clock" aria-hidden="true"></i>
+          </div>
+          <p class="box-item-value" id="box-item-stats-schedule">0</p>
+        </div>
+
+        <div class="box-item">
+          <div class="box-item-header">
+            <h2>Completed</h2>
+            <i
+              class="box-item-icon"
+              data-lucide="circle-check"
+              aria-hidden="true"
+            ></i>
+          </div>
+          <p class="box-item-value" id="box-item-stats-completed">0</p>
+        </div>
+
+        <div class="box-item">
+          <div class="box-item-header">
+            <h2>Total Income</h2>
+            <i
+              class="box-item-icon"
+              data-lucide="wallet"
+              aria-hidden="true"
+            ></i>
+          </div>
+          <p class="box-item-value" id="box-item-stats-income">$0.00</p>
+        </div>
+      </section>
+
+      <section class="appointment-items">
+        <div class="appointment-header">
+          <h2>Appointments</h2>
+          <button
+            type="button"
+            class="add-appointment-btn"
+            id="open-appointment-btn"
+          >
+            + Add Appointment
+          </button>
+        </div>
+
+        <div class="appointment-filters">
+          <div class="search-wrapper">
+            <i class="search-icon" data-lucide="search" aria-hidden="true"></i>
+            <input
+              type="search"
+              id="patient-search"
+              placeholder="Search patients..."
+              aria-label="Search patients"
+            />
+          </div>
+
+          <select
+            name="status-filter"
+            id="status-filter"
+            aria-label="Filter by status"
+          >
+            <option value="ALL">All statuses</option>
+            <option value="SCHEDULED">Scheduled</option>
+            <option value="COMPLETED">Completed</option>
+            <option value="CANCELLED">Cancelled</option>
+          </select>
+        </div>
+
+        <ul id="appointment-list"></ul>
+      </section>
+    </main>
+
+    <dialog id="appointment-modal" class="appointment-modal">
+      <h2>+ Add Appointment</h2>
+      <form id="appointment-form">
+        <div class="form-group">
+          <label for="patient-name">Patient Name</label>
+          <input
+            type="text"
+            id="patient-name"
+            name="patient-name"
+            placeholder="patient name"
+            required
+          />
+        </div>
+        <div class="form-group">
+          <label for="appointment-time">Appointment Time</label>
+          <input
+            type="time"
+            id="appointment-time"
+            name="appointment-time"
+            required
+          />
+        </div>
+        <div class="form-actions">
+          <button type="button" class="cancel-btn">Cancel</button>
+          <button type="submit" class="add-appointment-btn">
+            Add Appointment
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="delete-modal" class="appointment-modal">
+      <h2>Delete Appointment?</h2>
+
+      <p class="delete-message" id="delete-message">
+        Are you sure you want to delete this appointment? 
+      </p>
+
+      <div class="form-actions">
+        <button type="button" class="cancel-btn" id="cancel-delete-btn">
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          class="confirm-delete-btn"
+          id="confirm-delete-btn"
+        >
+          Delete
+        </button>
+      </div>
+    </dialog>
+
+    <dialog
+      id="update-modal"
+      class="appointment-modal"
+      aria-labelledby="update-modal-title" 
+    >
+      <h2 id="update-modal-title">Update Appointment</h2>
+
+      <form id="update-form">
+        <div class="form-group">
+          <label for="amount-earned">Amount Earned ($)</label>
+
+          <input
+            type="number"
+            id="amount-earned"
+            name="amount-earned"
+            placeholder="0.00"
+            min="0"
+            step="0.01"
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="complete-appointment-btn"
+          id="complete-appointment-btn"
+        >
+          Complete Appointment
+        </button>
+
+        <button
+          type="button"
+          class="cancel-appointment-btn"
+          id="cancel-appointment-btn"
+        >
+          Cancel Appointment
+        </button>
+
+        <button type="button" class="cancel-btn" id="close-update-btn">
+          Close
+        </button>
+      </form>
+    </dialog>
+
+    <script src="https://unpkg.com/lucide@1.96.0"></script>
+    <script>
+      lucide.createIcons();
+    </script>
+    <script src="app.js"></script>
+  </body>
+</html>
