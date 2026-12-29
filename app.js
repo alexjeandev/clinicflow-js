@@ -257,6 +257,10 @@ appointmentForm.addEventListener("submit", (event) => {
 
   appointments = [...appointments, newAppointment];
 
+  // saved point
+  saveAppointments(); 
+
+
   applyFilters();
   renderStatistics(appointments);
 
@@ -277,6 +281,9 @@ let selectedAppointmentId = null;
 
 function deleteAppointment(id) {
   appointments = appointments.filter((appointment) => appointment.id !== id);
+
+    // save point
+  saveAppointments(); 
 
   applyFilters();
   renderStatistics(appointments);
@@ -339,6 +346,10 @@ function completeAppointment(id, amountEarned) {
 
     return appointment;
   });
+
+  // save point
+  saveAppointments(); 
+
 
   applyFilters();
   renderStatistics(appointments);
@@ -411,8 +422,29 @@ cancelAppointmentBtn.addEventListener("click", () => {
     return appointment;
   });
 
+    // save point
+  saveAppointments(); 
+
   applyFilters();
   renderStatistics(appointments);
 
   updateModal.close();
 });
+
+
+// Local storage function
+
+function saveAppointments() {
+  const jsonData = JSON.stringify(appointments);
+
+  localStorage.setItem("clinicflow-appointments", jsonData);
+}
+
+
+function loadAppointments() {
+  const savedData = localStorage.getItem("clinicflow-appointments");
+
+  if (savedData !== null) {
+    appointments = JSON.parse(savedData);
+  }
+}
