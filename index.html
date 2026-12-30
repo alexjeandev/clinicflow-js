@@ -136,9 +136,12 @@
     <dialog id="delete-modal" class="appointment-modal">
       <h2>Delete Appointment?</h2>
 
-      <p class="delete-message" id="delete-message">
-        Are you sure you want to delete this appointment? 
+      <p class="delete-message">
+        Are you sure you want to delete the appointment for
+        <span id="delete-patient-name"></span>?
       </p>
+
+      <p class="delete-warning">This action cannot be undone.</p>
 
       <div class="form-actions">
         <button type="button" class="cancel-btn" id="cancel-delete-btn">
@@ -158,7 +161,7 @@
     <dialog
       id="update-modal"
       class="appointment-modal"
-      aria-labelledby="update-modal-title" 
+      aria-labelledby="update-modal-title"
     >
       <h2 id="update-modal-title">Update Appointment</h2>
 

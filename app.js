@@ -71,12 +71,24 @@ const currencyFormatter = new Intl.NumberFormat("en-US", {
   currency: "USD",
 });
 
+// load local storage
+loadAppointments();
+
 renderStatistics(appointments);
 
 function renderAppointments(appointments) {
   const appointmentList = document.getElementById("appointment-list");
 
   appointmentList.replaceChildren();
+
+  if (appointments.length === 0) {
+    const emptyState = document.createElement("li");
+    emptyState.classList.add("empty-state");
+    emptyState.textContent = "No appointments found.";
+
+    appointmentList.appendChild(emptyState);
+    return;
+  }
 
   appointments.forEach((appointment) => {
     const listItem = document.createElement("li");
@@ -258,8 +270,7 @@ appointmentForm.addEventListener("submit", (event) => {
   appointments = [...appointments, newAppointment];
 
   // saved point
-  saveAppointments(); 
-
+  saveAppointments();
 
   applyFilters();
   renderStatistics(appointments);
@@ -276,14 +287,13 @@ const cancelDeleteBtn = document.getElementById("cancel-delete-btn");
 const confirmDeleteBtn = document.getElementById("confirm-delete-btn");
 const deletePatientName = document.getElementById("delete-patient-name");
 
-
 let selectedAppointmentId = null;
 
 function deleteAppointment(id) {
   appointments = appointments.filter((appointment) => appointment.id !== id);
 
-    // save point
-  saveAppointments(); 
+  // save point
+  saveAppointments();
 
   applyFilters();
   renderStatistics(appointments);
@@ -348,8 +358,7 @@ function completeAppointment(id, amountEarned) {
   });
 
   // save point
-  saveAppointments(); 
-
+  saveAppointments();
 
   applyFilters();
   renderStatistics(appointments);
@@ -422,15 +431,14 @@ cancelAppointmentBtn.addEventListener("click", () => {
     return appointment;
   });
 
-    // save point
-  saveAppointments(); 
+  // save point
+  saveAppointments();
 
   applyFilters();
   renderStatistics(appointments);
 
   updateModal.close();
 });
-
 
 // Local storage function
 
@@ -441,10 +449,19 @@ function saveAppointments() {
 }
 
 
-function loadAppointments() {
-  const savedData = localStorage.getItem("clinicflow-appointments");
 
-  if (savedData !== null) {
-    appointments = JSON.parse(savedData);
+function loadAppointments() {
+  try {
+    const savedData = localStorage.getItem("clinicflow-appointments");
+
+    if (savedData !== null) {
+      const parsedData = JSON.parse(savedData);
+
+      if (Array.isArray(parsedData)) {
+        appointments = parsedData;
+      }
+    }
+  } catch (error) {
+    console.error("Failed to load appointments:", error);
   }
 }

@@ -472,3 +472,13 @@ button {
   font-weight: 700;
   font-size: 14px;
 }
+
+
+/* empthy list */
+
+.empty-state {
+  text-align: center;
+  padding: 40px 16px;
+  color: #6b7280;
+  font-size: 14px;
+}
