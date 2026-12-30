@@ -92,3 +92,8 @@ It is not intended for managing real patient information.
 
 - GitHub: https://github.com/alexjeandev
 - Portfolio: https://alexjeandev.com
+
+
+## Live Demo
+
+[Launch ClinicFlow JS](https://alexjeandev.github.io/clinicflow-js/)
